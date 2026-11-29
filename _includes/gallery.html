@@ -1,0 +1,21 @@
+{%- comment -%}
+  Screenshot gallery with a lightbox (see assets/js/site.js).
+  Parameters: project (entry of _data/projects.yml), lang, title
+{%- endcomment -%}
+{%- assign project = include.project -%}
+{%- assign t = site.data.i18n[include.lang] -%}
+<section class="gallery" aria-label="{{ t.project.gallery }}">
+  {%- for number in (1..project.gallery_count) %}
+  {%- assign image = project.assets | append: '/Image' | append: number | append: '.png' | relative_url %}
+  <a class="gallery__item" href="{{ image }}">
+    <img src="{{ image }}" alt="{{ include.title }} {{ t.gallery.image }} {{ number }}" loading="lazy" decoding="async">
+  </a>
+  {%- endfor %}
+</section>
+
+<div class="lightbox" hidden>
+  <button class="lightbox__close" type="button" aria-label="{{ t.gallery.close }}">&times;</button>
+  <button class="lightbox__prev" type="button" aria-label="{{ t.gallery.previous }}">&#10094;</button>
+  <img class="lightbox__image" src="" alt="">
+  <button class="lightbox__next" type="button" aria-label="{{ t.gallery.next }}">&#10095;</button>
+</div>

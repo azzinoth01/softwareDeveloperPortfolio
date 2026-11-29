@@ -1,0 +1,20 @@
+{%- comment -%}
+  Trailer. The YouTube player is loaded only after a click, so no data is sent
+  to YouTube just by opening the page.
+  Parameters: project (entry of _data/projects.yml), lang
+{%- endcomment -%}
+{%- assign project = include.project -%}
+{%- assign t = site.data.i18n[include.lang] -%}
+<div class="video">
+  <button class="video__frame" type="button"
+          data-video-id="{{ project.video }}"
+          data-video-title="{{ project.video_title | escape }}"
+          style="background-image: url('{{ project.assets | append: '/Image1.png' | relative_url }}');">
+    <span class="video__play" aria-hidden="true"></span>
+    <span class="video__label">{{ t.project.video_load }}</span>
+  </button>
+  <p class="video__note">
+    {{ t.project.video_note }}
+    <a href="https://www.youtube.com/watch?v={{ project.video }}" rel="noopener">{{ t.project.video_link }}</a>
+  </p>
+</div>

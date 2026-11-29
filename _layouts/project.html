@@ -1,0 +1,106 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: site.default_lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign project = site.data.projects | where: "key", page.project | first -%}
+{%- assign home_url = '/' | relative_url -%}
+{%- assign lang_prefix = '/' -%}
+{%- unless lang == site.default_lang -%}
+  {%- assign lang_prefix = '/' | append: lang | append: '/' -%}
+  {%- assign home_url = lang_prefix | relative_url -%}
+{%- endunless -%}
+
+{%- comment -%} "All projects" leads back to the section of the start page that shows this project {%- endcomment -%}
+{%- assign home_anchor = 'projects' -%}
+{%- if project.section == 'game' -%}
+  {%- assign home_anchor = 'gameProjects' -%}
+{%- elsif project.section == 'jam' -%}
+  {%- assign home_anchor = 'gameJamProjects' -%}
+{%- endif -%}
+
+{%- comment -%} Previous and next project, in the order of _data/projects.yml {%- endcomment -%}
+{%- for entry in site.data.projects -%}
+  {%- if entry.key == project.key -%}
+    {%- assign index = forloop.index0 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign last_index = site.data.projects.size | minus: 1 -%}
+{%- if index > 0 -%}
+  {%- assign previous_index = index | minus: 1 -%}
+  {%- assign previous_project = site.data.projects[previous_index] -%}
+{%- endif -%}
+{%- if index < last_index -%}
+  {%- assign next_index = index | plus: 1 -%}
+  {%- assign next_project = site.data.projects[next_index] -%}
+{%- endif -%}
+
+<article class="project">
+  <p class="project__back"><a href="{{ home_url }}#{{ home_anchor }}"><span aria-hidden="true">&larr;</span> {{ t.project.back }}</a></p>
+
+  <header class="project__header">
+    <h1 class="project__title">{{ project.title[lang] }}</h1>
+    {%- if project.tagline %}
+    <p class="project__tagline">{{ project.tagline[lang] }}</p>
+    {%- endif %}
+    <dl class="facts">
+      {%- for fact in project.facts %}
+      <div><dt>{{ fact.label[lang] }}</dt><dd>{{ fact.value[lang] }}</dd></div>
+      {%- endfor %}
+      {%- if project.engine %}
+      <div><dt>{{ t.project.engine }}</dt><dd>{{ project.engine }}</dd></div>
+      <div><dt>{{ t.project.team }}</dt><dd>{{ project.team }}</dd></div>
+      <div><dt>{{ t.project.timeframe }}</dt><dd>{{ project.timeframe[lang] }}</dd></div>
+      {%- endif %}
+    </dl>
+  </header>
+
+  <section class="panel prose">
+    {%- if project.tech %}
+    <ul class="chips prose__tech">
+      {%- for item in project.tech %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <h2>{{ t.project.my_work }}</h2>
+    {%- endif %}
+    {{ content }}
+  </section>
+
+  {%- if project.video %}
+  {% include video.html project=project lang=lang %}
+  {%- endif %}
+
+  {%- if project.gallery_count %}
+  {%- assign project_title = project.title[lang] %}
+  {% include gallery.html project=project lang=lang title=project_title %}
+  {%- endif %}
+
+  <section class="panel project__links">
+    <h2>{{ t.project.links }}</h2>
+    <div class="buttonRow">
+      {%- for link in project.links %}
+      {%- assign label_key = 'link_' | append: link.type %}
+      <a class="button{% if link.type == 'source' %} button--primary{% endif %}" href="{{ link.url }}" rel="noopener">{{ t.project[label_key] }}</a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <nav class="project__pager" aria-label="{{ t.project.back }}">
+    {%- if previous_project %}
+    <a class="project__pagerLink" href="{{ lang_prefix | append: previous_project.key | append: '/' | relative_url }}">
+      <span class="project__pagerLabel"><span aria-hidden="true">&larr;</span> {{ t.project.previous }}</span>
+      <span class="project__pagerTitle">{{ previous_project.title[lang] }}</span>
+    </a>
+    {%- else %}
+    <span></span>
+    {%- endif %}
+    {%- if next_project %}
+    <a class="project__pagerLink project__pagerLink--next" href="{{ lang_prefix | append: next_project.key | append: '/' | relative_url }}">
+      <span class="project__pagerLabel">{{ t.project.next }} <span aria-hidden="true">&rarr;</span></span>
+      <span class="project__pagerTitle">{{ next_project.title[lang] }}</span>
+    </a>
+    {%- endif %}
+  </nav>
+</article>

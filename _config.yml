@@ -1,0 +1,31 @@
+title: Markus Dullnig Software Developer Portfolio
+description: Markus Dullnig Software Developer Portfolio
+author: Markus Dullnig
+markdown: kramdown
+url: "https://azzinoth01.github.io"
+baseurl: "/softwareDeveloperPortfolio"
+permalink: pretty
+
+# Languages
+# English pages live in the root folder, German pages in the folder "de".
+# Every page has a "ref". Two pages with the same ref are the same page in
+# two languages, this is how the language switch finds the other version.
+languages: ["en", "de"]
+default_lang: "en"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: "en"
+      layout: "default"
+  - scope:
+      path: "de"
+    values:
+      lang: "de"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md

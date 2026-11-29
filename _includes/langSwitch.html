@@ -1,0 +1,20 @@
+{%- comment -%}
+  Language switch. Links to the same page in the other language.
+  If a page has no translation, the link goes to the start page of that language.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[include.lang] -%}
+<div class="langSwitch" role="group" aria-label="{{ t.switch.label }}">
+  {%- for code in site.languages -%}
+    {%- assign target = include.translations | where: "lang", code | first -%}
+    {%- if target -%}
+      {%- assign target_url = target.url | relative_url -%}
+    {%- elsif code == site.default_lang -%}
+      {%- assign target_url = '/' | relative_url -%}
+    {%- else -%}
+      {%- assign target_url = '/' | append: code | append: '/' | relative_url -%}
+    {%- endif -%}
+    {%- assign title_key = code | append: '_title' -%}
+    <a href="{{ target_url }}" hreflang="{{ code }}" lang="{{ code }}" title="{{ t.switch[title_key] }}"
+       {%- if code == include.lang %} class="is-active" aria-current="true"{% endif %}>{{ code | upcase }}</a>
+  {%- endfor -%}
+</div>

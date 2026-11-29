@@ -1,0 +1,108 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: site.default_lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign profile = site.data.profile -%}
+{%- assign main_projects = site.data.projects | where: "section", "main" -%}
+{%- assign game_projects = site.data.projects | where: "section", "game" -%}
+{%- assign jam_projects = site.data.projects | where: "section", "jam" -%}
+
+<section id="aboutMe" class="hero">
+  <p class="hero__role">{{ profile.role[lang] }}</p>
+  <h1 class="hero__name">{{ profile.name }}</h1>
+  <p class="hero__about">{{ profile.about[lang] }}</p>
+  <p class="hero__location">{{ profile.location[lang] }}</p>
+  <div class="buttonRow">
+    <a class="button button--primary" href="#projects">{{ t.home.projects_title }}</a>
+    <a class="button" href="{{ profile.github }}" rel="noopener">GitHub</a>
+    <a class="button" href="{{ profile.linkedin }}" rel="noopener">LinkedIn</a>
+    <a class="button" href="mailto:{{ profile.email }}">{{ t.home.email }}</a>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <h2>{{ t.home.projects_title }}</h2>
+  <div class="projectGrid projectGrid--wide">
+    {%- for project in main_projects %}
+      {% include projectBox.html project=project lang=lang %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section id="gameProjects" class="section">
+  <h2>{{ t.home.games_title }}</h2>
+  <div class="projectGrid projectGrid--wide">
+    {%- for project in game_projects %}
+      {% include projectBox.html project=project lang=lang %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section id="gameJamProjects" class="section">
+  <h2>{{ t.home.jams_title }}</h2>
+  <div class="projectGrid projectGrid--three">
+    {%- for project in jam_projects %}
+      {% include projectBox.html project=project lang=lang %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <h2>{{ t.home.skills_title }}</h2>
+  <div class="panel skillGroups">
+    {%- for group in profile.skills %}
+    {%- assign items = group.items[lang] | default: group.items %}
+    <div class="skillGroup">
+      <h3>{{ group.title[lang] }}</h3>
+      <ul class="chips">
+        {%- for item in items %}
+        <li>{{ item }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+    <div class="skillGroup">
+      <h3>{{ t.home.languages_title }}</h3>
+      <ul class="chips">
+        {%- for language in profile.languages %}
+        <li>{{ language.name[lang] }} <span class="chips__note">{{ language.level[lang] }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section">
+  <h2>{{ t.home.education_title }}</h2>
+  <div class="timeline">
+    {%- for school in profile.education %}
+    <article class="panel timeline__item">
+      <header class="timeline__head">
+        <div>
+          <h3>{{ school.title[lang] }}</h3>
+          <p class="timeline__company">{{ school.school }} · {{ school.place[lang] }}</p>
+        </div>
+        <p class="timeline__period">{{ school.period }}</p>
+      </header>
+      {%- if school.note %}
+      <p>{{ school.note[lang] }}</p>
+      {%- endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <h2>{{ t.home.contact_title }}</h2>
+  <div class="panel contact">
+    <div>
+      <a class="contact__mail" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      <p class="contact__location">{{ profile.location[lang] }}</p>
+    </div>
+    <div class="buttonRow">
+      <a class="button" href="{{ profile.github }}" rel="noopener">GitHub</a>
+      <a class="button" href="{{ profile.linkedin }}" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>

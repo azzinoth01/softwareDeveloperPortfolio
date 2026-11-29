@@ -1,0 +1,98 @@
+# Profile data in both languages: contact, intro, skills, languages, education.
+
+name: "Markus Dullnig"
+email: "markusdullnig@hotmail.com"
+github: "https://github.com/azzinoth01"
+linkedin: "https://www.linkedin.com/in/markus-dullnig-218753222/"
+
+role:
+  en: "Software Developer"
+  de: "Softwareentwickler"
+
+location:
+  en: "Berlin, Germany · open to remote work and relocation"
+  de: "Berlin · offen für Remote-Arbeit und Umzug"
+
+# Intro text at the top of the start page.
+about:
+  en: >-
+    I am a software developer with more than six years of professional experience.
+    At pit GmbH I worked mainly with C#/.NET for more than four years:
+    I customized the enterprise software pit FM for more than 10 clients, automated
+    AD and SAP data imports and built a tool for maintenance tasks with automated
+    e-mail reminders (MSSQL, Oracle). After the Games Academy I spent almost two
+    years as a Unity developer at ByteRockers’ Games, where I built extensible
+    systems, optimized performance and worked with CI/CD (Jenkins).
+  de: >-
+    Ich bin Softwareentwickler mit über sechs Jahren Berufserfahrung. Bei der
+    pit GmbH habe ich über vier Jahre hauptsächlich mit C#/.NET
+    gearbeitet, die Unternehmenssoftware pit FM für mehr als 10 Kunden angepasst,
+    AD- und SAP-Datenimporte automatisiert und ein Tool für Wartungsaufgaben mit
+    automatischen E-Mail-Erinnerungen entwickelt (MSSQL, Oracle). Nach der Games
+    Academy war ich knapp zwei Jahre Unity-Entwickler bei ByteRockers’ Games. Dort
+    habe ich erweiterbare Systeme entwickelt, die Performance optimiert und mit
+    CI/CD (Jenkins) gearbeitet.
+
+skills:
+  - title:
+      en: "Programming languages"
+      de: "Programmiersprachen"
+    items: ["C#", "C++", "SQL"]
+  - title:
+      en: "Databases"
+      de: "Datenbanken"
+    items: ["Microsoft SQL Server", "Oracle", "MySQL"]
+  - title:
+      en: "Software engineering"
+      de: "Softwareentwicklung"
+    items:
+      en: ["OOP principles", "Design patterns", "SOLID, DRY, KISS", "Unit tests", "Async programming", "Performance optimization"]
+      de: ["OOP-Prinzipien", "Design Patterns", "SOLID, DRY, KISS", "Unit-Tests", "Asynchrone Programmierung", "Performance-Optimierung"]
+  - title:
+      en: "Tools"
+      de: "Werkzeuge"
+    items: ["Git", "Jenkins (CI/CD)", "Visual Studio", "Unity", "Unreal Engine 5"]
+  - title:
+      en: "IT"
+      de: "IT"
+    items:
+      en: ["Windows Server administration", "PC building and configuration", "Networking basics"]
+      de: ["Windows-Server-Administration", "PC-Bau und -Konfiguration", "Netzwerk-Grundlagen"]
+
+languages:
+  - name:
+      en: "German"
+      de: "Deutsch"
+    level:
+      en: "Native"
+      de: "Muttersprache"
+  - name:
+      en: "English"
+      de: "Englisch"
+    level:
+      en: "Proficient"
+      de: "Fließend"
+
+education:
+  - school: "Games Academy"
+    place:
+      en: "Berlin, Germany"
+      de: "Berlin, Deutschland"
+    period: "10/2021 – 09/2023"
+    title:
+      en: "Game Programming, Game Programmer (state approved) GA"
+      de: "Game Programmierung, Game Programmierer (staatlich anerkannt) GA"
+    note:
+      en: "Graduated with distinction. Courses included C++ and C#, algorithms and data structures, databases and server-side programming, and network programming."
+      de: "Bestanden mit Auszeichnung. Kurse unter anderem in C++ und C#, Algorithmen und Datenstrukturen, Datenbanken und serverseitiger Programmierung sowie Netzwerkprogrammierung."
+  - school: "HTL Anichstraße"
+    place:
+      en: "Innsbruck, Austria"
+      de: "Innsbruck, Österreich"
+    period: "2011 – 2016"
+    title:
+      en: "Higher technical college for electronics and computer engineering"
+      de: "Höhere Lehranstalt für Elektronik und Technische Informatik"
+    note:
+      en: "Completed with the Reife- und Diplomprüfung (Austrian diploma and university entrance exam). Diploma thesis: an air quality traffic light for classrooms."
+      de: "Abschluss mit Reife- und Diplomprüfung. Diplomarbeit: Luftgüteampel für Klassenzimmer."

@@ -1,0 +1,18 @@
+---
+permalink: /404.html
+layout: default
+ref: notFound
+---
+{%- comment -%}
+  GitHub Pages shows this page for every unknown address, so it cannot know the
+  language from the folder. Both languages are shown.
+{%- endcomment -%}
+<div class="panel notFound">
+  <h1>404</h1>
+  <p lang="en"><strong>{{ site.data.i18n.en.not_found.title }}</strong><br>{{ site.data.i18n.en.not_found.text }}</p>
+  <p lang="de"><strong>{{ site.data.i18n.de.not_found.title }}</strong><br>{{ site.data.i18n.de.not_found.text }}</p>
+  <div class="buttonRow">
+    <a class="button button--primary" href="{{ '/' | relative_url }}" lang="en">{{ site.data.i18n.en.not_found.home }}</a>
+    <a class="button" href="{{ '/de/' | relative_url }}" lang="de">{{ site.data.i18n.de.not_found.home }}</a>
+  </div>
+</div>

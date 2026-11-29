@@ -1,0 +1,36 @@
+{%- comment -%}
+  Project card for the start page.
+  Parameters: project (entry of _data/projects.yml), lang
+{%- endcomment -%}
+{%- assign project = include.project -%}
+{%- assign lang = include.lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == site.default_lang -%}
+  {%- assign project_url = '/' | append: project.key | append: '/' | relative_url -%}
+{%- else -%}
+  {%- assign project_url = '/' | append: lang | append: '/' | append: project.key | append: '/' | relative_url -%}
+{%- endif -%}
+<a class="projectBox" href="{{ project_url }}">
+  <div class="projectBox__body">
+    <h3>{{ project.title[lang] }}</h3>
+    {%- if project.tagline %}
+    <p class="projectBox__tagline">{{ project.tagline[lang] }}</p>
+    {%- endif %}
+    <ul class="chips chips--small">
+      {%- for item in project.tech %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+      {%- if project.engine %}
+      <li>{{ project.engine }}</li>
+      <li>{{ t.project.team }}: {{ project.team }}</li>
+      <li>{{ project.timeframe[lang] }}</li>
+      {%- endif %}
+    </ul>
+    <ul class="projectBox__bullets">
+      {%- for bullet in project.bullets[lang] %}
+      <li>{{ bullet }}</li>
+      {%- endfor %}
+    </ul>
+    <span class="projectBox__more">{{ t.home.view_project }} <span aria-hidden="true">&rarr;</span></span>
+  </div>
+</a>

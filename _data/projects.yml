@@ -1,0 +1,370 @@
+# One entry per project. The "key" is also the page address:
+#   English: /softwareDeveloperPortfolio/<key>/      German: /softwareDeveloperPortfolio/de/<key>/
+# The long texts are in <key>.markdown (English) and de/<key>.markdown (German).
+#
+# section:  where the card is shown on the start page
+#           main = Projects, game = More game projects, jam = Game jam projects
+# gallery:  optional, images are <assets>/Image1.png ... Image<gallery_count>.png
+# video:    optional YouTube id, needs assets + gallery_count (Image1.png is the preview picture)
+#
+# Entries of the section "main":
+# tech:     shown as small labels on the card and on the project page
+# facts:    shown as boxes at the top of the project page
+#
+# Entries of the sections "game" and "jam" (same facts as on the game developer portfolio):
+# engine, team, timeframe:  shown as small labels on the card and as boxes on the project page
+
+- key: DrinkHero
+  section: main
+  title:
+    en: "Drink Hero: game server and database"
+    de: "Drink Hero: Spielserver und Datenbank"
+  tagline:
+    en: "Client-server architecture for a card battler on PC and Android"
+    de: "Client-Server-Architektur für einen Card Battler auf PC und Android"
+  tech: ["C#", ".NET 6", "TCP sockets", "MySQL", "Linux"]
+  facts:
+    - label:
+        en: "Languages"
+        de: "Sprachen"
+      value:
+        en: "C#, SQL"
+        de: "C#, SQL"
+    - label:
+        en: "Team size"
+        de: "Teamgröße"
+      value:
+        en: "7"
+        de: "7"
+    - label:
+        en: "Timeframe"
+        de: "Zeitrahmen"
+      value:
+        en: "8 weeks"
+        de: "8 Wochen"
+  bullets:
+    en:
+      - "Server application"
+      - "Database on a Linux server"
+      - "Request and response protocol over TCP"
+      - "Data classes shared by client and server"
+    de:
+      - "Serveranwendung"
+      - "Datenbank auf einem Linux-Server"
+      - "Anfrage-Antwort-Protokoll über TCP"
+      - "Gemeinsame Datenklassen für Client und Server"
+  video: "AS88IZfV9HQ"
+  video_title: "Drink Hero Official Trailer"
+  assets: "/assets/DrinkHero"
+  gallery_count: 4
+  links:
+    - type: itch
+      url: "https://games-academy.itch.io/drink-hero"
+    - type: source
+      url: "https://github.com/azzinoth01/drinkHero"
+
+- key: SelfLearningAI
+  section: main
+  title:
+    en: "Self-learning AI"
+    de: "Selbstlernende KI"
+  tagline:
+    en: "A neural network that learns to drive a race track"
+    de: "Ein neuronales Netz, das lernt, eine Rennstrecke zu fahren"
+  tech: ["C#", "Unity"]
+  facts:
+    - label:
+        en: "Language"
+        de: "Sprache"
+      value:
+        en: "C#"
+        de: "C#"
+    - label:
+        en: "Environment"
+        de: "Umgebung"
+      value:
+        en: "Unity"
+        de: "Unity"
+    - label:
+        en: "Type"
+        de: "Art"
+      value:
+        en: "Solo project"
+        de: "Soloprojekt"
+  bullets:
+    en:
+      - "Feedforward neural network"
+      - "Genetic algorithm"
+    de:
+      - "Feedforward-Netz"
+      - "Genetischer Algorithmus"
+  assets: "/assets/SelfLearningAI"
+  gallery_count: 3
+  links:
+    - type: source
+      url: "https://github.com/azzinoth01/SelfLearningAI"
+
+- key: Minesweeper
+  section: main
+  title:
+    en: "Minesweeper with a DirectX 11 renderer"
+    de: "Minesweeper mit DirectX-11-Renderer"
+  tagline:
+    en: "Windows application in C++ without a game engine"
+    de: "Windows-Anwendung in C++ ohne Game Engine"
+  tech: ["C++", "Direct3D 11", "HLSL", "Win32"]
+  facts:
+    - label:
+        en: "Language"
+        de: "Sprache"
+      value:
+        en: "C++"
+        de: "C++"
+    - label:
+        en: "Graphics"
+        de: "Grafik"
+      value:
+        en: "Direct3D 11, HLSL"
+        de: "Direct3D 11, HLSL"
+    - label:
+        en: "Type"
+        de: "Art"
+      value:
+        en: "Solo project"
+        de: "Soloprojekt"
+  bullets:
+    en:
+      - "2D image rendering"
+      - "Render pipeline"
+      - "Memory management"
+      - "GPU resource handling"
+    de:
+      - "2D-Bildrendering"
+      - "Render-Pipeline"
+      - "Speicherverwaltung"
+      - "Verwaltung von GPU-Ressourcen"
+  assets: "/assets/Minesweeper"
+  gallery_count: 3
+  links:
+    - type: source
+      url: "https://github.com/azzinoth01/minesweeperCPlusPlus"
+
+- key: SolarAscension
+  section: main
+  title:
+    en: "Solar Ascension: pathfinding and economy simulation"
+    de: "Solar Ascension: Pfadfindung und Wirtschaftssimulation"
+  tagline:
+    en: "Systems behind a 3D city builder set in space"
+    de: "Systeme hinter einem 3D-City-Builder im Weltraum"
+  tech: ["C#", "Unity", "A*"]
+  facts:
+    - label:
+        en: "Language"
+        de: "Sprache"
+      value:
+        en: "C#"
+        de: "C#"
+    - label:
+        en: "Team size"
+        de: "Teamgröße"
+      value:
+        en: "14"
+        de: "14"
+    - label:
+        en: "Timeframe"
+        de: "Zeitrahmen"
+      value:
+        en: "8 weeks"
+        de: "8 Wochen"
+  bullets:
+    en:
+      - "A* pathfinding in 3D space"
+      - "Node-based queueing for drones"
+      - "Resource-driven economy system"
+      - "Modular building system"
+    de:
+      - "A*-Pfadfindung im 3D-Raum"
+      - "Knotenbasiertes Warteschlangensystem für Drohnen"
+      - "Ressourcenbasiertes Wirtschaftssystem"
+      - "Modulares Bausystem"
+  video: "5OTL7PECXG8"
+  video_title: "Solar Ascension Trailer"
+  assets: "/assets/SolarAscension"
+  gallery_count: 4
+  links:
+    - type: itch
+      url: "https://games-academy.itch.io/solar-ascension"
+    - type: source
+      url: "https://github.com/azzinoth01/SolarAscension"
+
+- key: DeathstringNightfall
+  section: game
+  title:
+    en: "Deathstring Nightfall"
+    de: "Deathstring Nightfall"
+  tagline:
+    en: "Tower defence third-person shooter"
+    de: "Tower-Defense-Third-Person-Shooter"
+  engine: "Unreal Engine 5"
+  team: 11
+  timeframe:
+    en: "8 weeks"
+    de: "8 Wochen"
+  bullets:
+    en:
+      - "Modular pathing system"
+      - "Projectile system"
+      - "Online high score"
+      - "Input system"
+      - "Day and night cycle"
+    de:
+      - "Modulares Pfadsystem"
+      - "Projektilsystem"
+      - "Online-Highscore-Liste"
+      - "Eingabesystem"
+      - "Tag-und-Nacht-Zyklus"
+  video: "JF2pbCEZ3Is"
+  video_title: "Deathstring Nightfall Trailer"
+  assets: "/assets/DeathstringNightfall"
+  gallery_count: 4
+  links:
+    - type: itch
+      url: "https://games-academy.itch.io/deathstring-nightfall"
+    - type: download
+      url: "https://drive.google.com/file/d/1BF7azcNzVjOwn7JlnboUvCVujP-SeEJ9/view"
+    - type: source
+      url: "https://github.com/azzinoth01/DeathstringNightfall"
+
+- key: Orbit
+  section: game
+  title:
+    en: "Orbit"
+    de: "Orbit"
+  tagline:
+    en: "2D top-down bullet hell game in space"
+    de: "2D-Top-Down-Bullet-Hell im Weltraum"
+  engine: "Unity"
+  team: 6
+  timeframe:
+    en: "6 weeks"
+    de: "6 Wochen"
+  bullets:
+    en:
+      - "Bullet skill system"
+      - "Enemy AI"
+      - "Object pooling"
+      - "Ship editor"
+      - "Control remapping"
+    de:
+      - "Skillsystem"
+      - "Gegner-KI"
+      - "Object Pooling"
+      - "Raumschiff-Editor"
+      - "Steuerung anpassen"
+  video: "jb1rlI62vbo"
+  video_title: "Orbit Teaser Trailer"
+  assets: "/assets/Orbit"
+  gallery_count: 4
+  links:
+    - type: itch
+      url: "https://cresscentmoon.itch.io/orbit"
+    - type: download
+      url: "https://drive.google.com/file/d/1fwsPyhNUkhbptqCU8Q1h1Yrkw58HZldE/view?usp=sharing"
+    - type: source
+      url: "https://github.com/azzinoth01/Orbit"
+
+- key: TowerOfBubble
+  section: jam
+  title:
+    en: "Tower of Bubble"
+    de: "Tower of Bubble"
+  tagline:
+    en: "Global Game Jam 2025"
+    de: "Global Game Jam 2025"
+  engine: "Unity"
+  team: 8
+  timeframe:
+    en: "48 hours"
+    de: "48 Stunden"
+  bullets:
+    en:
+      - "Physics"
+      - "Input handling"
+      - "Player movement"
+      - "Obstacles and platforms"
+    de:
+      - "Physik"
+      - "Eingabesystem"
+      - "Spielerbewegung"
+      - "Hindernisse und Plattformen"
+  assets: "/assets/TowerOfBubbles"
+  gallery_count: 4
+  links:
+    - type: jam
+      url: "https://globalgamejam.org/games/2025/tower-bubble-6"
+    - type: download
+      url: "https://drive.google.com/file/d/1lTzc3_H8TShk-jnb31SuebNrZYMyuhok/view?usp=sharing"
+    - type: source
+      url: "https://github.com/azzinoth01/GG2025"
+
+- key: TowerAttack
+  section: jam
+  title:
+    en: "Tower Attack"
+    de: "Tower Attack"
+  engine: "Unity"
+  team: 3
+  timeframe:
+    en: "48 hours"
+    de: "48 Stunden"
+  bullets:
+    en:
+      - "Unit pathing"
+      - "Tower types"
+      - "Unit types"
+    de:
+      - "Einheitenpfadfindung"
+      - "Turmtypen"
+      - "Einheitentypen"
+  assets: "/assets/TowerAttack"
+  gallery_count: 4
+  links:
+    - type: itch
+      url: "https://masokuu-games.itch.io/tower-attack"
+    - type: download
+      url: "https://drive.google.com/file/d/1ldz82xs4ol8YeDsqeW8N4BqDjvpK52bW/view?usp=sharing"
+    - type: source
+      url: "https://github.com/azzinoth01/EDUGameJamTeam2"
+
+- key: ThouShaltLaugh
+  section: jam
+  title:
+    en: "Thou Shalt Laugh!"
+    de: "Thou Shalt Laugh!"
+  tagline:
+    en: "Global Game Jam, theme “Make me laugh”"
+    de: "Global Game Jam, Thema „Make me laugh“"
+  engine: "Unity"
+  team: 5
+  timeframe:
+    en: "48 hours"
+    de: "48 Stunden"
+  bullets:
+    en:
+      - "Turn-based battle system"
+      - "Card system"
+      - "Sequencing"
+    de:
+      - "Rundenbasiertes Kampfsystem"
+      - "Kartensystem"
+      - "Ablaufsteuerung"
+  assets: "/assets/ThouShaltLaugh"
+  gallery_count: 3
+  links:
+    - type: itch
+      url: "https://nevermei.itch.io/thou-shalt-laugh"
+    - type: download
+      url: "https://drive.google.com/file/d/14TV7vztsjc4HsfM4tCDDibwNB9NDQOiQ/view?usp=drive_link"
+    - type: source
+      url: "https://github.com/azzinoth01/FunnyChaosBattler"
