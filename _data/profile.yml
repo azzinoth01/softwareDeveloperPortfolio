@@ -80,11 +80,11 @@ education:
       de: "Berlin, Deutschland"
     period: "10/2021 – 09/2023"
     title:
-      en: "Game Programming, Game Programmer (state approved) GA"
-      de: "Game Programmierung, Game Programmierer (staatlich anerkannt) GA"
+      en: "Associate degree in Game Programming"
+      de: "Ausbildung Game Programmierung"
     note:
-      en: "Graduated with distinction. Courses included C++ and C#, algorithms and data structures, databases and server-side programming, and network programming."
-      de: "Bestanden mit Auszeichnung. Kurse unter anderem in C++ und C#, Algorithmen und Datenstrukturen, Datenbanken und serverseitiger Programmierung sowie Netzwerkprogrammierung."
+      en: "Graduated with distinction as Game Programmer (state approved) Games Academy. Courses included C++ and C#, algorithms and data structures, databases and server-side programming, and network programming."
+      de: "Abschluss mit Auszeichnung als Game Programmierer (staatlich anerkannt) Games Academy. Kurse unter anderem in C++ und C#, Algorithmen und Datenstrukturen, Datenbanken und serverseitiger Programmierung sowie Netzwerkprogrammierung."
   - school: "HTL Anichstraße"
     place:
       en: "Innsbruck, Austria"
